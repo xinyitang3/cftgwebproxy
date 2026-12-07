@@ -9,20 +9,20 @@
 [![Repo Size](https://img.shields.io/github/repo-size/xinyitang3/cftgwebproxy?label=Repo%20Size)](https://github.com/xinyitang3/cftgwebproxy)
 [![Telegram](https://img.shields.io/badge/Telegram-@MiaChatChannel-26A5E4?logo=telegram)](https://t.me/MiaChatChannel)
 
-> ⭐ **如果觉得好用，点个 Star 支持一下～**
+> **如果觉得好用，点个 Star 支持一下～**
 
 基于 **Cloudflare Pages** + **Worker** + **DNS 自动解析** 的 Telegram Web Proxy 代理方案。主程序运行于 Pages 规避 Worker 直接代理易触发的 1101/522 错误，Worker 仅作转发层并承接 Pages 无法路由的优选域名，配合自动 DNS 解析，实现高可用、稳定的接入。
 
 ---
 
-### 📍 快速导航
-- 🚀 [我要部署](#-部署步骤)
-- 🔗 [我要看链路](#-最终链路)
-- 💡 [为什么分开部署](#-分开部署的原因)
+### 快速导航
+- [我要部署](#部署步骤)
+- [我要看链路](#最终链路)
+- [为什么分开部署](#分开部署的原因)
 
 ---
 
-## 🚀 部署步骤
+## 部署步骤
 
 ### 1. `telegram_webproxy.js`：Telegram Web Proxy 主程序（部署到 Pages，建议单独账号）
 
@@ -69,7 +69,7 @@
 
 ---
 
-## 🔗 最终链路
+## 最终链路
 
 ```text
 Telegram 客户端 → 你的优选域名 → Worker 转发层（webproxy-relay.js）→ Pages 主程序（telegram_webproxy.js）→ Telegram 服务器（KWS/DC）
@@ -79,14 +79,14 @@ Telegram 客户端 → 你的优选域名 → Worker 转发层（webproxy-relay.
 
 ---
 
-## 💡 分开部署的原因
+## 分开部署的原因
 
 - **Pages 主程序**：避开 Worker 直接代理易触发的 1101/522；Pages 和 Worker 的请求额度分开计算。
 - **Worker 转发层**：仅作转发层降低 1101/522 风险，并让你的优选域名能通过 Worker 路由接入。
 
 ---
 
-## 🙏 致谢
+## 致谢
 
 - 主程序与协议逻辑：[ToiCF/CF-Workers-TGProxy](https://github.com/ToiCF/CF-Workers-TGProxy)
 
